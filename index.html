@@ -25,16 +25,18 @@
     --water-mid: #1e6fa5;
     --water-light: #3ea6d9;
     --water-pale: #d0eaf8;
-    --foam: #f0f8ff;
     --gold: #f5a623;
     --gold-light: #fef3dc;
     --green: #27ae60;
     --green-light: #e8f8f0;
+    --purple: #8e44ad;
+    --purple-light: #f5eef8;
     --red: #e74c3c;
     --red-light: #fdecea;
+    --orange: #e67e22;
+    --orange-light: #fef5ec;
     --ink: #1a2a3a;
     --muted: #7a92a8;
-    --surface: #ffffff;
     --bg: #eaf4fc;
     --shadow: 0 2px 16px rgba(10,61,98,0.10);
     --safe-top: env(safe-area-inset-top, 0px);
@@ -42,63 +44,14 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-  html, body {
-    height: 100%;
-    overscroll-behavior: none;
-  }
+  html, body { height: 100%; overscroll-behavior: none; }
 
   body {
     font-family: 'Nunito Sans', sans-serif;
     background: var(--bg);
     color: var(--ink);
-    min-height: 100vh;
     min-height: 100dvh;
     padding-bottom: calc(16px + var(--safe-bottom));
-  }
-
-  /* ── INSTALL BANNER ── */
-  #install-banner {
-    display: none;
-    position: fixed;
-    bottom: calc(16px + var(--safe-bottom));
-    left: 16px; right: 16px;
-    background: var(--water-deep);
-    color: white;
-    border-radius: 16px;
-    padding: 14px 16px;
-    box-shadow: 0 8px 32px rgba(10,61,98,0.35);
-    z-index: 1000;
-    animation: slideUp 0.4s cubic-bezier(.4,0,.2,1);
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
-  }
-  #install-banner.visible { display: flex; }
-  #install-banner .install-text { flex: 1; }
-  #install-banner .install-text strong { display: block; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.9rem; }
-  #install-banner .install-text span { font-size: 0.78rem; opacity: 0.8; }
-  #install-banner button {
-    background: var(--gold);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    padding: 8px 16px;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 800;
-    font-size: 0.84rem;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  #install-dismiss {
-    background: transparent !important;
-    padding: 4px 8px !important;
-    opacity: 0.6;
-    font-size: 1.2rem !important;
-  }
-  @keyframes slideUp {
-    from { transform: translateY(24px); opacity: 0; }
-    to { transform: translateY(0); opacity: 1; }
   }
 
   /* ── UPDATE BANNER ── */
@@ -122,7 +75,7 @@
   header {
     background: linear-gradient(135deg, var(--water-deep) 0%, var(--water-mid) 60%, var(--water-light) 100%);
     color: white;
-    padding: calc(20px + var(--safe-top)) 24px 32px;
+    padding: calc(20px + var(--safe-top)) 24px 36px;
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -152,11 +105,7 @@
     letter-spacing: -0.5px;
     margin-bottom: 4px;
   }
-  header p {
-    font-size: 0.9rem;
-    opacity: 0.82;
-    font-weight: 600;
-  }
+  header p { font-size: 0.9rem; opacity: 0.82; font-weight: 600; }
   .offline-pill {
     display: none;
     margin-top: 10px;
@@ -165,7 +114,6 @@
     padding: 4px 14px;
     font-size: 0.74rem;
     font-weight: 700;
-    letter-spacing: 0.5px;
   }
   .offline-pill.visible { display: inline-block; }
 
@@ -173,31 +121,31 @@
   .legend {
     display: flex;
     justify-content: center;
-    gap: 20px;
+    gap: 16px;
     padding: 16px 20px;
     flex-wrap: wrap;
   }
   .legend-item {
     display: flex;
     align-items: center;
-    gap: 7px;
-    font-size: 0.82rem;
+    gap: 6px;
+    font-size: 0.78rem;
     font-weight: 700;
     color: var(--muted);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
   }
   .badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px; height: 28px;
-    border-radius: 8px;
-    font-size: 0.72rem;
+    width: 26px; height: 26px;
+    border-radius: 7px;
+    font-size: 0.68rem;
     font-weight: 800;
     font-family: 'Nunito', sans-serif;
   }
-  .badge.r { background: var(--green); color: white; }
+  .badge.r  { background: var(--green); color: white; }
   .badge.nr { background: var(--red-light); color: var(--red); border: 1.5px solid var(--red); }
 
   /* ── SUMMARY ── */
@@ -205,18 +153,14 @@
     margin: 0 16px 20px;
     background: white;
     border-radius: 16px;
-    padding: 20px 24px;
+    padding: 16px 8px;
     box-shadow: var(--shadow);
     display: flex;
   }
-  .summary-col {
-    flex: 1;
-    text-align: center;
-    padding: 8px 12px;
-  }
+  .summary-col { flex: 1; text-align: center; padding: 6px 8px; }
   .summary-col + .summary-col { border-left: 1.5px solid var(--bg); }
   .summary-col .label {
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.7px;
@@ -225,82 +169,87 @@
   }
   .summary-col .big {
     font-family: 'Nunito', sans-serif;
-    font-size: 2rem;
+    font-size: 1.7rem;
     font-weight: 900;
     line-height: 1;
   }
-  .summary-col .sub {
-    font-size: 0.78rem;
-    color: var(--muted);
-    font-weight: 600;
-    margin-top: 2px;
-  }
-  .big.green { color: var(--green); }
-  .big.blue { color: var(--water-mid); }
-  .big.gold { color: var(--gold); }
+  .summary-col .sub { font-size: 0.7rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+  .big.blue   { color: var(--water-mid); }
+  .big.green  { color: var(--green); }
+  .big.purple { color: var(--purple); }
+  .big.gold   { color: var(--gold); }
 
-  /* ── PROGRESS BAR ── */
+  /* ── PROGRESS BARS ── */
   .progress-wrap { margin: 0 16px 24px; }
   .progress-label {
     display: flex;
     justify-content: space-between;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 700;
     color: var(--muted);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 8px;
+    letter-spacing: 0.4px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .progress-rows { display: flex; flex-direction: column; gap: 6px; }
+  .progress-row { display: flex; align-items: center; gap: 10px; }
+  .progress-row-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    width: 42px;
+    flex-shrink: 0;
+    color: var(--muted);
   }
   .progress-track {
-    height: 12px;
+    flex: 1;
+    height: 10px;
     background: var(--water-pale);
     border-radius: 99px;
     overflow: hidden;
-    position: relative;
   }
-  .progress-bar-march {
+  .progress-bar {
     height: 100%;
     border-radius: 99px;
-    background: linear-gradient(90deg, var(--water-light), var(--water-mid));
     width: 0;
     transition: width 1.2s cubic-bezier(.4,0,.2,1);
   }
-  .progress-bar-june {
-    position: absolute;
-    top: 0;
-    height: 100%;
-    border-radius: 99px;
-    background: linear-gradient(90deg, var(--green), #2ecc71);
-    width: 0;
-    transition: width 1.4s 0.2s cubic-bezier(.4,0,.2,1);
-  }
-  .progress-dates {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 6px;
-    font-size: 0.74rem;
-    font-weight: 700;
+  .bar-march  { background: linear-gradient(90deg, #90cce8, var(--water-mid)); transition-delay: 0s; }
+  .bar-june   { background: linear-gradient(90deg, #6fcf97, var(--green)); transition-delay: 0.15s; }
+  .bar-aug    { background: linear-gradient(90deg, #c39bd3, var(--purple)); transition-delay: 0.3s; }
+  .progress-pct {
+    font-size: 0.7rem;
+    font-weight: 800;
+    width: 32px;
+    text-align: right;
+    flex-shrink: 0;
     color: var(--muted);
   }
-  .dot-march { display: inline-block; width: 8px; height: 8px; border-radius: 99px; background: var(--water-mid); margin-right: 4px; }
-  .dot-june { display: inline-block; width: 8px; height: 8px; border-radius: 99px; background: var(--green); margin-right: 4px; }
 
-  /* ── NEW BANNER ── */
+  /* ── BANNERS ── */
   .new-banner {
-    margin: 0 16px 16px;
-    background: linear-gradient(135deg, #fff8e1, #fffbf0);
-    border: 1.5px solid var(--gold);
+    margin: 0 16px 10px;
     border-radius: 14px;
-    padding: 14px 16px;
+    padding: 13px 16px;
+    border: 1.5px solid;
   }
+  .new-banner.gold-banner   { background: linear-gradient(135deg,#fff8e1,#fffbf0); border-color: var(--gold); }
+  .new-banner.purple-banner { background: linear-gradient(135deg,#f5eef8,#fdf9ff); border-color: var(--purple); }
+  .new-banner.orange-banner { background: linear-gradient(135deg,#fef5ec,#fff9f5); border-color: var(--orange); }
   .new-banner h3 {
     font-family: 'Nunito', sans-serif;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 900;
-    color: #7a5a00;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
-  .new-banner p { font-size: 0.8rem; color: #7a5a00; line-height: 1.5; }
+  .gold-banner h3   { color: #7a5a00; }
+  .purple-banner h3 { color: #5b2c6f; }
+  .orange-banner h3 { color: #784212; }
+  .new-banner p { font-size: 0.78rem; line-height: 1.5; }
+  .gold-banner p   { color: #7a5a00; }
+  .purple-banner p { color: #5b2c6f; }
+  .orange-banner p { color: #784212; }
 
   /* ── TABS ── */
   .tabs {
@@ -313,10 +262,10 @@
   }
   .tab {
     flex: 1;
-    padding: 10px 8px;
+    padding: 9px 6px;
     text-align: center;
     font-family: 'Nunito', sans-serif;
-    font-size: 0.82rem;
+    font-size: 0.75rem;
     font-weight: 800;
     border-radius: 9px;
     cursor: pointer;
@@ -326,18 +275,14 @@
     background: transparent;
     user-select: none;
   }
-  .tab.active {
-    background: var(--water-mid);
-    color: white;
-    box-shadow: 0 2px 8px rgba(30,111,165,0.3);
-  }
+  .tab.active { background: var(--water-mid); color: white; box-shadow: 0 2px 8px rgba(30,111,165,0.3); }
   .tab-content { display: none; }
   .tab-content.active { display: block; }
 
   /* ── SECTION TITLE ── */
   .section-title {
     font-family: 'Nunito', sans-serif;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 1.2px;
@@ -352,177 +297,224 @@
     border-radius: 14px;
     box-shadow: var(--shadow);
     overflow: hidden;
-    border-left: 4px solid var(--water-light);
+    border-left: 4px solid var(--water-pale);
   }
-  .skill-card.mastered { border-left-color: var(--gold); }
-  .skill-card.both-ready { border-left-color: var(--green); }
+  .skill-card.all-ready   { border-left-color: var(--green); }
+  .skill-card.aug-new     { border-left-color: var(--purple); }
+  .skill-card.june-new    { border-left-color: var(--gold); }
+  .skill-card.regressed   { border-left-color: var(--orange); }
 
   .skill-header {
     display: flex;
     align-items: center;
-    padding: 14px 16px;
+    padding: 13px 14px;
     cursor: pointer;
-    gap: 12px;
+    gap: 10px;
     user-select: none;
   }
-  .skill-icon { font-size: 1.4rem; width: 36px; text-align: center; flex-shrink: 0; }
+  .skill-icon { font-size: 1.3rem; width: 32px; text-align: center; flex-shrink: 0; }
   .skill-name {
     flex: 1;
     font-family: 'Nunito', sans-serif;
     font-weight: 800;
-    font-size: 0.9rem;
-    line-height: 1.2;
+    font-size: 0.85rem;
+    line-height: 1.25;
     color: var(--ink);
   }
-  .skill-badges { display: flex; gap: 6px; flex-shrink: 0; }
+  .skill-badges { display: flex; gap: 4px; flex-shrink: 0; }
   .skill-date-label {
-    font-size: 0.6rem;
+    font-size: 0.55rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
     color: var(--muted);
     display: block;
     text-align: center;
     margin-bottom: 2px;
   }
-  .improved-tag {
+  .tag {
     display: inline-block;
-    background: var(--gold);
-    color: white;
-    font-size: 0.62rem;
+    font-size: 0.58rem;
     font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 6px;
+    padding: 2px 6px;
+    border-radius: 5px;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
-    margin-left: 6px;
+    letter-spacing: 0.3px;
+    margin-left: 5px;
     vertical-align: middle;
   }
-  .chevron {
-    font-size: 0.85rem;
-    color: var(--muted);
-    transition: transform 0.25s;
-    flex-shrink: 0;
-  }
+  .tag.new-june   { background: var(--gold);   color: white; }
+  .tag.new-aug    { background: var(--purple);  color: white; }
+  .tag.regressed  { background: var(--orange);  color: white; }
+
+  .chevron { font-size: 0.8rem; color: var(--muted); transition: transform 0.25s; flex-shrink: 0; }
   .skill-header.open .chevron { transform: rotate(180deg); }
 
   .skill-body {
     display: none;
-    padding: 0 16px 14px 64px;
-    font-size: 0.84rem;
+    padding: 0 14px 13px 56px;
+    font-size: 0.82rem;
     line-height: 1.55;
     color: #4a6278;
     border-top: 1px solid var(--bg);
     animation: fadeIn 0.2s ease;
   }
   .skill-body.open { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(-4px); } to { opacity:1; transform:none; } }
   .skill-body p { margin-bottom: 6px; }
-  .skill-body .tip {
+  .tip {
     margin-top: 8px;
     padding: 8px 12px;
-    background: var(--gold-light);
     border-radius: 8px;
-    font-size: 0.79rem;
-    color: #7a5a00;
+    font-size: 0.77rem;
     font-weight: 600;
   }
-  .skill-body .tip.progress-tip {
-    background: var(--green-light);
-    color: #155a2f;
-  }
-  .skill-body .tip.next-tip {
-    background: #f0f4ff;
-    color: #2c3e7a;
-  }
+  .tip.green-tip  { background: var(--green-light); color: #155a2f; }
+  .tip.blue-tip   { background: #f0f4ff; color: #2c3e7a; }
+  .tip.purple-tip { background: var(--purple-light); color: #5b2c6f; }
+  .tip.orange-tip { background: var(--orange-light); color: #784212; }
 
   /* ── FOOTER ── */
   footer {
     text-align: center;
     padding: 20px 20px calc(24px + var(--safe-bottom));
-    font-size: 0.76rem;
+    font-size: 0.74rem;
     color: var(--muted);
     font-weight: 600;
   }
   footer span { color: var(--water-light); }
-  .offline-note { display: none; font-size: 0.72rem; color: var(--green); margin-top: 4px; }
+  .offline-note { display: none; font-size: 0.7rem; color: var(--green); margin-top: 4px; }
   .offline-note.visible { display: block; }
+
+  /* ── INSTALL BANNER ── */
+  #install-banner {
+    display: none;
+    position: fixed;
+    bottom: calc(16px + var(--safe-bottom));
+    left: 16px; right: 16px;
+    background: var(--water-deep);
+    color: white;
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 32px rgba(10,61,98,0.35);
+    z-index: 1000;
+    animation: slideUp 0.4s cubic-bezier(.4,0,.2,1);
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+  #install-banner.visible { display: flex; }
+  .install-text strong { display: block; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.9rem; }
+  .install-text span { font-size: 0.78rem; opacity: 0.8; }
+  .install-text { flex: 1; }
+  #install-banner button {
+    background: var(--gold); color: white; border: none;
+    border-radius: 10px; padding: 8px 16px;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.84rem;
+    cursor: pointer; white-space: nowrap;
+  }
+  #install-dismiss { background: transparent !important; padding: 4px 8px !important; opacity: 0.6; font-size: 1.2rem !important; }
+  @keyframes slideUp { from { transform:translateY(24px); opacity:0; } to { transform:translateY(0); opacity:1; } }
 </style>
 </head>
 <body>
 
-<!-- UPDATE BANNER -->
 <div id="update-banner" role="alert">
-  🔄 New version available — <strong style="margin: 0 4px;">tap to update</strong> 🔄
+  🔄 New version available — <strong style="margin:0 4px">tap to update</strong> 🔄
 </div>
 
-<!-- HEADER -->
 <header>
   <span class="wave-emoji">🏊</span>
   <h1>Swimming Progress</h1>
-  <p>March 2026 → June 2026 · Level 1</p>
+  <p>March · June · August 2026 · Level 1</p>
   <div class="offline-pill" id="offline-pill">📶 Offline mode</div>
 </header>
 
 <div style="height:20px"></div>
 
-<!-- LEGEND -->
 <div class="legend">
   <div class="legend-item"><span class="badge r">R</span> Ready</div>
-  <div class="legend-item"><span class="badge nr">NR</span> Not Yet Ready</div>
-  <div class="legend-item" style="font-size:0.78rem">⭐ = Newly Mastered</div>
+  <div class="legend-item"><span class="badge nr">NR</span> Not Ready</div>
+  <div class="legend-item">⭐ Newly mastered</div>
+  <div class="legend-item">⚠️ Regressed</div>
 </div>
 
-<!-- SUMMARY -->
+<!-- SUMMARY: 4 cols -->
 <div class="summary">
   <div class="summary-col">
     <div class="label">March</div>
-    <div class="big blue">6<span style="font-size:1rem;font-weight:700">/15</span></div>
-    <div class="sub">skills ready</div>
+    <div class="big blue">6<span style="font-size:0.85rem;font-weight:700">/15</span></div>
+    <div class="sub">ready</div>
   </div>
   <div class="summary-col">
     <div class="label">June</div>
-    <div class="big green">9<span style="font-size:1rem;font-weight:700">/15</span></div>
-    <div class="sub">skills ready</div>
+    <div class="big green">9<span style="font-size:0.85rem;font-weight:700">/15</span></div>
+    <div class="sub">ready</div>
   </div>
   <div class="summary-col">
-    <div class="label">Growth</div>
-    <div class="big gold">+3</div>
-    <div class="sub">new skills 🎉</div>
+    <div class="label">August</div>
+    <div class="big purple">11<span style="font-size:0.85rem;font-weight:700">/15</span></div>
+    <div class="sub">ready</div>
+  </div>
+  <div class="summary-col">
+    <div class="label">Total gain</div>
+    <div class="big gold">+5</div>
+    <div class="sub">skills 🎉</div>
   </div>
 </div>
 
-<!-- PROGRESS BAR -->
+<!-- STACKED PROGRESS BARS -->
 <div class="progress-wrap">
   <div class="progress-label">
-    <span><span class="dot-march"></span>March 40%</span>
-    <span><span class="dot-june"></span>June 60%</span>
+    <span>Progress over time</span>
+    <span style="color:var(--purple);font-weight:800">73% in August!</span>
   </div>
-  <div class="progress-track">
-    <div class="progress-bar-march" id="bar-march"></div>
-    <div class="progress-bar-june" id="bar-june"></div>
+  <div class="progress-rows">
+    <div class="progress-row">
+      <div class="progress-row-label" style="color:var(--water-mid)">March</div>
+      <div class="progress-track"><div class="progress-bar bar-march" id="bar-march"></div></div>
+      <div class="progress-pct" style="color:var(--water-mid)">40%</div>
+    </div>
+    <div class="progress-row">
+      <div class="progress-row-label" style="color:var(--green)">June</div>
+      <div class="progress-track"><div class="progress-bar bar-june" id="bar-june"></div></div>
+      <div class="progress-pct" style="color:var(--green)">60%</div>
+    </div>
+    <div class="progress-row">
+      <div class="progress-row-label" style="color:var(--purple)">August</div>
+      <div class="progress-track"><div class="progress-bar bar-aug" id="bar-aug"></div></div>
+      <div class="progress-pct" style="color:var(--purple)">73%</div>
+    </div>
   </div>
-  <div class="progress-dates"><span>0%</span><span>50%</span><span>100%</span></div>
 </div>
 
-<!-- NEW SKILLS BANNER -->
-<div class="new-banner">
-  <h3>⭐ 3 New Skills Mastered!</h3>
-  <p>Between March and June, <strong>Submersion</strong>, <strong>Bob (3×)</strong>, and <strong>Weight Transfer</strong> moved from NR to Ready — the hardest early milestones for most beginners!</p>
+<!-- BANNERS -->
+<div class="new-banner purple-banner">
+  <h3>⭐ 4 New Skills in August!</h3>
+  <p><strong>Back Glide</strong>, <strong>Back Glide & Kick</strong>, <strong>Hand Lead Front Glide</strong>, and <strong>Head Lead Front Glide & Kick</strong> — all 4 gliding skills unlocked in one session!</p>
+</div>
+
+<div class="new-banner orange-banner">
+  <h3>⚠️ 2 Skills Need Practice</h3>
+  <p><strong>Bob (3×)</strong> and <strong>Weight Transfer</strong> were Ready in June but marked NR in August — just need a bit of refreshing!</p>
+</div>
+
+<div class="new-banner gold-banner">
+  <h3>📋 4 Skills Still in Progress</h3>
+  <p><strong>Unassisted Back Float</strong>, <strong>Unassisted Front Float</strong>, <strong>Bob (3×)</strong>, and <strong>Weight Transfer</strong> are the focus for next session.</p>
 </div>
 
 <!-- TABS -->
 <div class="tabs" role="tablist">
-  <button class="tab active" role="tab" onclick="showTab('all', this)">All (15)</button>
-  <button class="tab" role="tab" onclick="showTab('ready', this)">✅ Ready (9)</button>
-  <button class="tab" role="tab" onclick="showTab('progress', this)">🔄 Working (6)</button>
+  <button class="tab active" role="tab" onclick="showTab('all',this)">All (15)</button>
+  <button class="tab" role="tab" onclick="showTab('ready',this)">✅ Ready (11)</button>
+  <button class="tab" role="tab" onclick="showTab('working',this)">🔄 Working (4)</button>
 </div>
 
 <div class="section-title">Tap any skill to learn more</div>
 
-<div id="tab-all" class="tab-content active"></div>
-<div id="tab-ready" class="tab-content"></div>
-<div id="tab-progress" class="tab-content"></div>
+<div id="tab-all"     class="tab-content active"></div>
+<div id="tab-ready"   class="tab-content"></div>
+<div id="tab-working" class="tab-content"></div>
 
 <footer>
   Made with 💙 · Swimming Level 1<br>
@@ -530,14 +522,13 @@
   <div class="offline-note" id="offline-note">✓ Saved for offline use</div>
 </footer>
 
-<!-- INSTALL BANNER -->
 <div id="install-banner" role="dialog" aria-label="Install app">
   <div class="install-text">
     <strong>📲 Add to Home Screen</strong>
     <span>Works offline, like a real app</span>
   </div>
   <button id="install-btn">Install</button>
-  <button id="install-dismiss" class="install-btn">✕</button>
+  <button id="install-dismiss">✕</button>
 </div>
 
 <script>
@@ -576,30 +567,27 @@ const skills = [
     icon: "🤿",
     march: "NR", june: "R", august: "R",
     desc: "Putting the entire head under water and holding breath briefly. A major milestone — it requires trusting that you can hold your breath and come back up safely. Many kids resist this at first.",
-    tip: "⭐ Newly mastered between March and June — this is a huge deal! Submersion is often the #1 fear barrier for beginners.",
-    tipType: "progress-tip"
+    tip: "⭐ Mastered in June and held in August — great consistency!", tipType: "green-tip"
   },
   {
     name: "Bob (3×)",
     icon: "🪀",
     march: "NR", june: "R", august: "NR",
     desc: "Jumping or dipping up and down three times while submerging the head each time. Builds rhythm with breath-holding, and helps kids feel comfortable going under repeatedly in a controlled way.",
-    tip: "⭐ Newly mastered! Bobbing builds the foundation for breath control needed in all swimming strokes.",
-    tipType: "progress-tip"
+    tip: "⚠️ Was Ready in June — just needs a bit of practice to get back on track!", tipType: "orange-tip"
   },
   {
     name: "Weight Transfer Skill",
     icon: "⚖️",
     march: "NR", june: "R", august: "NR",
     desc: "Shifting body weight to move through water or transition between positions — for example, leaning forward to start floating, or rolling from back to front. Core to all aquatic movement.",
-    tip: "⭐ Newly mastered! Understanding weight transfer is key to progressing to glides and strokes.",
-    tipType: "progress-tip"
+    tip: "⚠️ Was Ready in June — a quick refresher should bring this back easily.", tipType: "orange-tip"
   },
   {
     name: "Assisted Back Float",
     icon: "🛟",
     march: "R", june: "R", august: "R",
-    desc: "Floating on the back with an instructor holding the swimmer's head or back for support. Gets the body used to the horizontal position and the sensation of ears in the water. Many kids find this relaxing once they trust the support.",
+    desc: "Floating on the back with an instructor holding the swimmer's head or back for support. Gets the body used to the horizontal position and the sensation of ears in the water.",
     tip: null, tipType: null
   },
   {
@@ -607,30 +595,27 @@ const skills = [
     icon: "🌊",
     march: "NR", june: "NR", august: "NR",
     desc: "Floating on the back completely independently, without any instructor support. Requires relaxing the body fully and trusting buoyancy — one of the hardest psychological leaps in beginner swimming.",
-    tip: "Working on this! The key is relaxing the hips and letting the water do the work — tension makes you sink.",
-    tipType: "next-tip"
+    tip: "Still working on this! Relax the hips and let the water do the work — tension makes you sink.", tipType: "blue-tip"
   },
   {
     name: "Back Glide",
     icon: "🔙",
     march: "NR", june: "NR", august: "R",
     desc: "Pushing off the wall or floor and gliding on the back without kicking — letting the body move through water in a streamlined position. Builds body awareness and a feel for hydrodynamics.",
-    tip: "Working on this! Once the back float is comfortable, gliding follows naturally.",
-    tipType: "next-tip"
+    tip: "⭐ Newly mastered in August! Great foundation for back stroke.", tipType: "purple-tip"
   },
   {
     name: "Back Glide and Kick",
     icon: "🦵",
     march: "NR", june: "NR", august: "R",
     desc: "Combining a back glide with a flutter kick to propel through the water while on the back. The flutter kick should come from the hips, with legs mostly straight and toes pointed.",
-    tip: "Working on this! Legs should stay relaxed and close together — big splashes mean knees are bending too much.",
-    tipType: "next-tip"
+    tip: "⭐ Newly mastered in August! Keep legs relaxed — kick from the hips, not the knees.", tipType: "purple-tip"
   },
   {
     name: "Assisted Front Float",
     icon: "🏋️",
     march: "R", june: "R", august: "R",
-    desc: "Floating face-down on the stomach with instructor support. The face goes in the water (often with goggles). Getting comfortable looking down at the pool floor while the body is horizontal and supported.",
+    desc: "Floating face-down on the stomach with instructor support. The face goes in the water (often with goggles). Getting comfortable looking down at the pool floor while horizontal and supported.",
     tip: null, tipType: null
   },
   {
@@ -638,56 +623,71 @@ const skills = [
     icon: "⬇️",
     march: "NR", june: "NR", august: "NR",
     desc: "Floating face-down independently, without any support. Requires breath-holding and full-body relaxation. The natural next step after submersion is mastered.",
-    tip: "Working on this! Arms stretched forward and a deep breath before going under helps stay flat.",
-    tipType: "next-tip"
+    tip: "Still working on this! Arms stretched forward and a deep breath before going under helps stay flat.", tipType: "blue-tip"
   },
   {
     name: "Hand Lead Front Glide",
     icon: "🤲",
     march: "NR", june: "NR", august: "R",
     desc: "Pushing off and gliding forward on the stomach with arms stretched out in front. The hands lead the body through the water — this is the foundation of all freestyle (front crawl) technique.",
-    tip: "Working on this! Eyes look straight down at the pool floor to keep the body aligned.",
-    tipType: "next-tip"
+    tip: "⭐ Newly mastered in August! Eyes look straight down at the pool floor to keep the body aligned.", tipType: "purple-tip"
   },
   {
     name: "Head Lead Front Glide and Kick",
     icon: "🏃",
     march: "NR", june: "NR", august: "R",
     desc: "Gliding on the stomach with head leading (arms at sides) and a flutter kick. This advanced variation builds the connection between kicking and full-body propulsion — a precursor to real swimming!",
-    tip: "Working on this! This is the last skill in Level 1, leading directly into stroke learning in Level 2.",
-    tipType: "next-tip"
+    tip: "⭐ Newly mastered in August! This is the final Level 1 skill — next stop: Level 2!", tipType: "purple-tip"
   }
 ];
 
-// ── RENDER ──
-function renderSkill(skill) {
-  const improved = skill.march === 'NR' && skill.june === 'R';
-  const bothReady = skill.march === 'R' && skill.june === 'R';
-  const cardClass = improved ? 'mastered' : bothReady ? 'both-ready' : '';
-  const starTag = improved ? `<span class="improved-tag">⭐ New</span>` : '';
-  const marchBadge = `<div><span class="skill-date-label">Mar</span><span class="badge ${skill.march.toLowerCase()}">${skill.march}</span></div>`;
-  const juneBadge = `<div><span class="skill-date-label">Jun</span><span class="badge ${skill.june.toLowerCase()}">${skill.june}</span></div>`;
-  const tipHtml = skill.tip
-    ? `<div class="tip ${skill.tipType || ''}">${skill.tip}</div>`
-    : '';
+// ── CARD CLASS ──
+function cardClass(s) {
+  const juneNew = s.march === 'NR' && s.june === 'R';
+  const augNew  = s.june  === 'NR' && s.august === 'R';
+  const regressed = s.june === 'R' && s.august === 'NR';
+  const allReady = s.march === 'R' && s.june === 'R' && s.august === 'R';
+  if (augNew)    return 'aug-new';
+  if (regressed) return 'regressed';
+  if (juneNew)   return 'june-new';
+  if (allReady)  return 'all-ready';
+  return '';
+}
+
+// ── TAGS ──
+function tagHtml(s) {
+  const juneNew   = s.march === 'NR' && s.june === 'R' && s.august === 'R';
+  const augNew    = s.june  === 'NR' && s.august === 'R';
+  const regressed = s.june  === 'R'  && s.august === 'NR';
+  if (augNew)    return `<span class="tag new-aug">⭐ Aug new</span>`;
+  if (regressed) return `<span class="tag regressed">⚠️ Needs work</span>`;
+  if (juneNew)   return `<span class="tag new-june">⭐ Jun new</span>`;
+  return '';
+}
+
+// ── RENDER SKILL ──
+function renderSkill(s) {
+  const marchBadge  = `<div><span class="skill-date-label">Mar</span><span class="badge ${s.march.toLowerCase()}">${s.march}</span></div>`;
+  const juneBadge   = `<div><span class="skill-date-label">Jun</span><span class="badge ${s.june.toLowerCase()}">${s.june}</span></div>`;
+  const augBadge    = `<div><span class="skill-date-label">Aug</span><span class="badge ${s.august.toLowerCase()}">${s.august}</span></div>`;
+  const tipHtml = s.tip ? `<div class="tip ${s.tipType || ''}">${s.tip}</div>` : '';
 
   return `
-  <div class="skill-card ${cardClass}">
+  <div class="skill-card ${cardClass(s)}">
     <div class="skill-header" onclick="toggleSkill(this)">
-      <span class="skill-icon">${skill.icon}</span>
-      <div class="skill-name">${skill.name}${starTag}</div>
-      <div class="skill-badges">${marchBadge}${juneBadge}</div>
+      <span class="skill-icon">${s.icon}</span>
+      <div class="skill-name">${s.name}${tagHtml(s)}</div>
+      <div class="skill-badges">${marchBadge}${juneBadge}${augBadge}</div>
       <span class="chevron">▼</span>
     </div>
     <div class="skill-body">
-      <p>${skill.desc}</p>${tipHtml}
+      <p>${s.desc}</p>${tipHtml}
     </div>
   </div>`;
 }
 
 function toggleSkill(header) {
   const wasOpen = header.classList.contains('open');
-  // Close all
   document.querySelectorAll('.skill-header.open').forEach(h => {
     h.classList.remove('open');
     h.nextElementSibling.classList.remove('open');
@@ -702,60 +702,50 @@ function showTab(name, btn) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
   btn.classList.add('active');
-
   let filtered;
-  if (name === 'ready') filtered = skills.filter(s => s.june === 'R');
-  else if (name === 'progress') filtered = skills.filter(s => s.june === 'NR');
-  else filtered = skills;
-
+  if      (name === 'ready')   filtered = skills.filter(s => s.august === 'R');
+  else if (name === 'working') filtered = skills.filter(s => s.august === 'NR');
+  else                         filtered = skills;
   const el = document.getElementById(`tab-${name}`);
   el.classList.add('active');
   el.innerHTML = filtered.map(renderSkill).join('');
 }
 
 // Initial render
-document.getElementById('tab-all').innerHTML = skills.map(renderSkill).join('');
-document.getElementById('tab-ready').innerHTML = skills.filter(s => s.june === 'R').map(renderSkill).join('');
-document.getElementById('tab-progress').innerHTML = skills.filter(s => s.june === 'NR').map(renderSkill).join('');
+document.getElementById('tab-all').innerHTML     = skills.map(renderSkill).join('');
+document.getElementById('tab-ready').innerHTML   = skills.filter(s => s.august === 'R').map(renderSkill).join('');
+document.getElementById('tab-working').innerHTML = skills.filter(s => s.august === 'NR').map(renderSkill).join('');
 
-// Animate progress bars on load
+// Animate bars
 window.addEventListener('load', () => {
   setTimeout(() => {
     document.getElementById('bar-march').style.width = '40%';
-    document.getElementById('bar-june').style.width = '60%';
+    document.getElementById('bar-june').style.width  = '60%';
+    document.getElementById('bar-aug').style.width   = '73%';
   }, 300);
 });
 
 // ── SERVICE WORKER ──
-let swRegistration = null;
-
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', async () => {
     try {
-      swRegistration = await navigator.serviceWorker.register('/sw.js');
-
-      swRegistration.addEventListener('updatefound', () => {
-        const newWorker = swRegistration.installing;
-        newWorker.addEventListener('statechange', () => {
-          if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-            const banner = document.getElementById('update-banner');
-            banner.classList.add('visible');
-            banner.addEventListener('click', () => {
-              newWorker.postMessage({ type: 'SKIP_WAITING' });
-              window.location.reload();
-            });
+      const reg = await navigator.serviceWorker.register('/sw.js');
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        nw.addEventListener('statechange', () => {
+          if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+            const b = document.getElementById('update-banner');
+            b.classList.add('visible');
+            b.addEventListener('click', () => { nw.postMessage({ type: 'SKIP_WAITING' }); location.reload(); });
           }
         });
       });
-
       document.getElementById('offline-note').classList.add('visible');
-    } catch (err) {
-      console.warn('SW registration failed:', err);
-    }
+    } catch(e) { console.warn('SW failed:', e); }
   });
 }
 
-// ── OFFLINE INDICATOR ──
+// ── OFFLINE ──
 function updateOnlineStatus() {
   document.getElementById('offline-pill').classList.toggle('visible', !navigator.onLine);
 }
@@ -763,32 +753,25 @@ window.addEventListener('online', updateOnlineStatus);
 window.addEventListener('offline', updateOnlineStatus);
 updateOnlineStatus();
 
-// ── INSTALL PROMPT ──
+// ── INSTALL ──
 let deferredPrompt = null;
 const installBanner = document.getElementById('install-banner');
-
 window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  deferredPrompt = e;
+  e.preventDefault(); deferredPrompt = e;
   setTimeout(() => installBanner.classList.add('visible'), 3000);
 });
-
 document.getElementById('install-btn').addEventListener('click', async () => {
   if (!deferredPrompt) return;
   deferredPrompt.prompt();
-  const { outcome } = await deferredPrompt.userChoice;
+  await deferredPrompt.userChoice;
   deferredPrompt = null;
   installBanner.classList.remove('visible');
 });
-
 document.getElementById('install-dismiss').addEventListener('click', () => {
-  installBanner.classList.remove('visible');
-  deferredPrompt = null;
+  installBanner.classList.remove('visible'); deferredPrompt = null;
 });
-
 window.addEventListener('appinstalled', () => {
-  installBanner.classList.remove('visible');
-  deferredPrompt = null;
+  installBanner.classList.remove('visible'); deferredPrompt = null;
 });
 </script>
 </body>
