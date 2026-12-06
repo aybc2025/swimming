@@ -1,57 +1,53 @@
-const CACHE_NAME = 'swim-tracker-v2';
-const ASSETS = [
-  './',
-  'index.html',
-  'manifest.json',
-  'css/style.css',
-  'js/app.js',
-  'data/levels.json',
-  'icons/icon-192.png',
-  'icons/icon-512.png'
+// Swim Tracker service worker.
+// Shared github.io origin: only touch caches that start with PREFIX.
+const PREFIX = 'swim-tracker-';
+const CACHE = PREFIX + 'v3';
+const SHELL = [
+  './', 'index.html', 'manifest.json',
+  'css/tokens.css', 'css/base.css', 'css/components.css',
+  'js/main.js', 'js/data.js', 'js/derive.js', 'js/state.js', 'js/pwa.js',
+  'js/components/dom.js', 'js/components/Icon.js', 'js/components/LevelPicker.js', 'js/components/LaneRope.js',
+  'js/components/SessionSwitch.js', 'js/components/Header.js', 'js/components/SkillRow.js',
+  'js/components/SkillGroup.js', 'js/components/SkillSheet.js', 'js/components/ErrorState.js',
+  'fonts/bricolage-grotesque-latin-700-normal.woff2', 'fonts/bricolage-grotesque-latin-800-normal.woff2',
+  'fonts/figtree-latin-400-normal.woff2', 'fonts/figtree-latin-600-normal.woff2',
+  'icons/sprite.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png',
+  'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'data/levels.json'
 ];
 
-// Level files listed in data/levels.json are cached at install time too.
-async function cacheLevels(cache) {
-  const ids = await (await fetch('data/levels.json', { cache: 'no-store' })).json();
-  await cache.addAll(ids.map(id => `data/${id}.json`));
-}
-
-// Install: cache all assets
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS).then(() => cacheLevels(cache)))
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(SHELL);
+    // Level files listed in data/levels.json are cached too.
+    const ids = await (await fetch('data/levels.json', { cache: 'no-store' })).json();
+    await cache.addAll(ids.map(id => `data/${id}.json`));
+  })());
   self.skipWaiting();
 });
 
-// Activate: clean up old caches
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
-      )
-    )
+    caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k))))
   );
   self.clients.claim();
 });
 
-// Fetch: cache-first for assets, network-first for navigation
+self.addEventListener('message', e => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });
+
+const STATIC = /\.(woff2|png|svg)$/;
+
 self.addEventListener('fetch', event => {
-  if (event.request.mode === 'navigate') {
-    event.respondWith(
-      fetch(event.request).catch(() => caches.match('index.html'))
-    );
+  const req = event.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  if (STATIC.test(new URL(req.url).pathname)) {
+    // fonts and icons: cache-first
+    event.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); return r; })));
     return;
   }
-  // Network-first for app code and data so edits appear immediately; cache as fallback offline.
+  // pages, code and data: network-first so edits show up on the next visit
   event.respondWith(
-    fetch(event.request).then(resp => {
-      const copy = resp.clone();
-      caches.open(CACHE_NAME).then(c => c.put(event.request, copy));
-      return resp;
-    }).catch(() => caches.match(event.request))
+    fetch(req).then(r => { const c = r.clone(); caches.open(CACHE).then(x => x.put(req, c)); return r; })
+      .catch(() => caches.match(req).then(hit => hit || (req.mode === 'navigate' ? caches.match('index.html') : Response.error())))
   );
 });
-
-self.addEventListener('message', e => { if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting(); });

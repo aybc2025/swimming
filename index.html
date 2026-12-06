@@ -1,85 +1,57 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#1e6fa5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="theme-color" content="#0B2A3C">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Swim Tracker">
 <meta name="description" content="Track swimming skill progress">
+<title>Swim Tracker</title>
 
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-
-<title>Swimming Progress</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
 </head>
 <body>
 
-<div id="update-banner" role="alert">
-  🔄 New version available — <strong style="margin:0 4px">tap to update</strong> 🔄
-</div>
+<button id="update-banner" type="button">New version available. Tap to update.</button>
 
-<header>
-  <span class="wave-emoji">🏊</span>
-  <h1>Swimming Progress</h1>
-  <p id="hdr-sub">&nbsp;</p>
-  <div class="offline-pill" id="offline-pill">📶 Offline mode</div>
+<header class="hero on-ink" id="hero" hidden>
+  <div class="wrap">
+    <div class="levels" id="levels"></div>
+    <h1 id="title"></h1>
+    <p class="stat"><b id="ready"></b><span id="total"></span></p>
+    <p class="delta" id="delta"></p>
+    <div class="rope" id="rope" role="img"></div>
+    <div class="switch" id="switch" role="radiogroup" aria-label="Session"></div>
+    <p class="offline" id="offline">Offline. Showing saved data.</p>
+  </div>
 </header>
 
-<div style="height:20px"></div>
+<main class="wrap">
+  <div class="groups" id="groups" aria-live="polite"></div>
+</main>
 
-<div class="level-picker" id="level-picker"></div>
+<footer class="wrap">Swim Tracker</footer>
 
-<div class="legend">
-  <div class="legend-item"><span class="badge r">R</span> Ready</div>
-  <div class="legend-item"><span class="badge nr">NR</span> Not Ready</div>
-  <div class="legend-item">⭐ Newly mastered</div>
-  <div class="legend-item">⚠️ Regressed</div>
+<dialog class="sheet" id="sheet" aria-label="Skill details"></dialog>
+
+<div class="install" id="install" role="dialog" aria-label="Install app">
+  <span>Install Swim Tracker</span>
+  <button class="btn" id="install-btn" type="button">Install</button>
+  <button class="dismiss" id="install-dismiss" type="button" aria-label="Dismiss">✕</button>
 </div>
 
-<div class="summary" id="summary"></div>
-
-<div class="progress-wrap">
-  <div class="progress-label">
-    <span>Progress over time</span>
-    <span id="progress-headline" style="color:var(--purple);font-weight:800"></span>
-  </div>
-  <div class="progress-rows" id="progress-rows"></div>
-</div>
-
-<div id="banners"></div>
-
-<div class="tabs" role="tablist" id="tabs"></div>
-
-<div class="section-title">Tap any skill to learn more</div>
-
-<div id="tab-all"     class="tab-content active"></div>
-<div id="tab-ready"   class="tab-content"></div>
-<div id="tab-working" class="tab-content"></div>
-
-<footer>
-  Made with 💙 · Swimming<br>
-  <span>Works offline · Add to Home Screen</span>
-  <div class="offline-note" id="offline-note">✓ Saved for offline use</div>
-</footer>
-
-<div id="install-banner" role="dialog" aria-label="Install app">
-  <div class="install-text">
-    <strong>📲 Add to Home Screen</strong>
-    <span>Works offline, like a real app</span>
-  </div>
-  <button id="install-btn">Install</button>
-  <button id="install-dismiss">✕</button>
-</div>
-
-<script src="js/app.js"></script>
+<noscript><p class="state">Swim Tracker needs JavaScript.</p></noscript>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
