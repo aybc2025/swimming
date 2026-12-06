@@ -21,6 +21,7 @@ index.html            shell
 css/                  tokens.css (design tokens), base.css, components.css
 js/                   main.js, state.js, data.js, derive.js, pwa.js, components/
 fonts/                Bricolage Grotesque, Figtree (woff2, bundled)
+img/                  wave tiles for the header waterline
 icons/                app icons + sprite.svg (skill icons)
 icon-design/          make_icons.py (icon generator)
 data/                 levels.json + one JSON per level

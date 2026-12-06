@@ -1,7 +1,7 @@
 // Swim Tracker service worker.
 // Shared github.io origin: only touch caches that start with PREFIX.
 const PREFIX = 'swim-tracker-';
-const CACHE = PREFIX + 'v3';
+const CACHE = PREFIX + 'v4';
 const SHELL = [
   './', 'index.html', 'manifest.json',
   'css/tokens.css', 'css/base.css', 'css/components.css',
@@ -11,7 +11,7 @@ const SHELL = [
   'js/components/SkillGroup.js', 'js/components/SkillSheet.js', 'js/components/ErrorState.js',
   'fonts/bricolage-grotesque-latin-700-normal.woff2', 'fonts/bricolage-grotesque-latin-800-normal.woff2',
   'fonts/figtree-latin-400-normal.woff2', 'fonts/figtree-latin-600-normal.woff2',
-  'icons/sprite.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png',
+  'icons/sprite.svg', 'img/wave-front.svg', 'img/wave-back.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-512-maskable.png',
   'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'data/levels.json'
 ];
 

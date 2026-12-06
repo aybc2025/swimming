@@ -1,5 +1,10 @@
 /* ── header ── */
-.hero{background:var(--ink);color:#fff;padding:calc(var(--s-4) + var(--safe-top)) var(--s-4) var(--s-5)}
+.hero{position:relative;background-color:var(--ink);color:#fff;padding:calc(var(--s-4) + var(--safe-top)) var(--s-4) var(--s-5);margin-bottom:var(--s-4);
+  /* pool-tile grid, fading out toward the waterline */
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:28px 28px;-webkit-mask-image:none}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 30%,var(--ink) 95%);pointer-events:none}
+.hero .wrap{position:relative}
 .hero .wrap{display:block}
 .levels{display:flex;gap:var(--s-2);margin-bottom:var(--s-4);flex-wrap:wrap}
 .levels:empty{display:none}
@@ -11,6 +16,13 @@
 .stat span{font-size:var(--fs-body);color:var(--on-ink-dim)}
 .delta{font-size:var(--fs-meta);line-height:var(--lh-meta);font-weight:600;color:var(--on-ink-dim);margin-top:var(--s-1);}
 .delta:empty{display:none}
+
+/* ── waterline: two drifting wave layers hanging under the header ── */
+.waves{position:absolute;inset-inline:0;bottom:-27px;height:28px;overflow:hidden;pointer-events:none}
+.waves::before,.waves::after{content:"";position:absolute;top:0;left:0;height:28px;width:calc(100% + 400px);background-repeat:repeat-x;background-size:400px 28px;will-change:transform}
+.waves::before{background-image:url("../img/wave-back.svg");animation:drift 18s linear infinite reverse}
+.waves::after{background-image:url("../img/wave-front.svg");animation:drift 11s linear infinite}
+@keyframes drift{to{transform:translateX(-400px)}}
 
 /* ── lane rope ── */
 .rope{position:relative;display:flex;justify-content:space-between;align-items:center;height:32px;margin-top:var(--s-5)}
