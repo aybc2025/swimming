@@ -1,0 +1,48 @@
+/* Declared visual system. Every value used elsewhere traces back to a token here. */
+@font-face{font-family:"Bricolage Grotesque";font-weight:700;font-display:swap;src:url("../fonts/bricolage-grotesque-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:800;font-display:swap;src:url("../fonts/bricolage-grotesque-latin-800-normal.woff2") format("woff2")}
+@font-face{font-family:"Figtree";font-weight:400;font-display:swap;src:url("../fonts/figtree-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Figtree";font-weight:600;font-display:swap;src:url("../fonts/figtree-latin-600-normal.woff2") format("woff2")}
+
+:root{
+  /* palette */
+  --ink:#0B2A3C;        /* text, header */
+  --pool:#0A6E8A;       /* ready, links, primary */
+  --foam:#EEF6F7;       /* page background */
+  --coral:#C23820;      /* new this session only */
+  --amber:#8A5300;      /* needs practice only */
+  --line:#C9DCE1;       /* borders; decorative only */
+  --surface:#FFFFFF;
+  --muted:#4F6B79;
+  --pool-tint:#DDF0F4;
+  --coral-tint:#FCE9E4;
+  --amber-tint:#FBEFD9;
+  --float:#8FD6E6;      /* ready float on the ink header */
+  --on-ink-dim:#BFD3DC; /* secondary text on ink */
+
+  /* type */
+  --font-display:"Bricolage Grotesque",system-ui,sans-serif;
+  --font-body:"Figtree",system-ui,sans-serif;
+  --fs-display:44px; --lh-display:44px;
+  --fs-title:28px;   --lh-title:31px;
+  --fs-heading:18px; --lh-heading:24px;
+  --fs-body:16px;    --lh-body:24px;
+  --fs-meta:13px;    --lh-meta:18px;
+
+  /* spacing (4px base) */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px;
+
+  /* radius: large-uniform */
+  --r:12px; --r-sheet:20px; --r-pill:999px;
+
+  /* elevation */
+  --shadow-sheet:0 -8px 30px rgba(11,42,60,.2);
+
+  /* motion */
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-drawer:cubic-bezier(.32,.72,0,1);
+  --t-press:120ms; --t-switch:220ms; --t-sheet-in:300ms; --t-sheet-out:200ms; --t-stagger:40ms;
+
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
